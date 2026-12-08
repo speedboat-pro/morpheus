@@ -3,8 +3,7 @@ from pyspark.sql.functions import col
 from pyspark.sql.window import Window
 from pyspark.sql.functions import row_number
 
-current_user_email = spark.sql("SELECT current_user()").collect()[0][0]
-current_user_username = current_user_email.split("@")[0]
+current_user_username = spark.conf.get("source").split("/")[2]
 
 @dp.foreach_batch_sink(name="foreachbatch_target_sink")
 def foreachbatch_target_sink(df, batch_id):
